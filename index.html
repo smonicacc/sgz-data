@@ -59,7 +59,7 @@
 #voteTable th:nth-child(4),#voteTable td:nth-child(4){width:16%;}
 #voteTable th:nth-child(3),#voteTable td:nth-child(3),
 #voteTable th:nth-child(5),#voteTable td:nth-child(5){width:24%;}
-/* 增量默认绿色；间隔 <=6 分钟且增量 >1000 时用正红；间隔分钟数用浅灰色，放在增量前面；票数列用紫色 */
+/* 增量默认绿色；间隔 <=5 分钟且增量 >2000 时用正红；间隔分钟数用浅灰色，放在增量前面；票数列用紫色 */
 #voteTable td.vote-count{color:#72509D;}
 #voteTable td.vote-delta{color:#16A34A;}
 #voteTable td.vote-delta.vote-delta-hot{color:#FF0000;}
@@ -585,8 +585,8 @@ function renderVoteTable(filtered) {
           const gapNote = dt > 0
             ? `<span class="vote-gap">（${dtMin.toFixed(1)}分钟）</span>` : '';
           deltaCell = gapNote + fmtSigned(d);
-          // 6 分钟内涨超 1000，视为异常放量，增量用正红
-          deltaClass = (d > 1000 && dt <= 360) ? 'vote-delta vote-delta-hot' : 'vote-delta';
+          // 5 分钟内涨超 2000，视为异常放量，增量用正红
+          deltaClass = (d > 2000 && dt <= 300) ? 'vote-delta vote-delta-hot' : 'vote-delta';
         }
       }
       return `<td class="vote-count">${val === null ? '-' : val.toLocaleString('en-US')}</td>`
