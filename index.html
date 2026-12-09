@@ -59,9 +59,10 @@
 #voteTable th:nth-child(4),#voteTable td:nth-child(4){width:16%;}
 #voteTable th:nth-child(3),#voteTable td:nth-child(3),
 #voteTable th:nth-child(5),#voteTable td:nth-child(5){width:24%;}
-/* 增量 / 每分钟增量用绿色；间隔分钟数用浅灰色，放在增量前面；票数列用柔和红 */
-#voteTable td.vote-count{color:#C0392B;}
+/* 增量默认绿色；间隔 <=6 分钟且增量 >1000 时用正红；间隔分钟数用浅灰色，放在增量前面；票数列用紫色 */
+#voteTable td.vote-count{color:#72509D;}
 #voteTable td.vote-delta{color:#16A34A;}
+#voteTable td.vote-delta.vote-delta-hot{color:#FF0000;}
 #voteTable .vote-gap{color:#9CA3AF;font-size:0.9em;margin-right:4px;}
 #loadMoreWrap{text-align:center;margin-top:20px;}
 #loadMoreBtn{padding:12px 32px;font-size:18px;cursor:pointer;border:1px solid #ccc;background:#fff;border-radius:4px;}
@@ -546,8 +547,7 @@ function renderVoteChart(filtered, range) {
 }
 
 // 投票明细表：时间 + 前2名，每个名次 2 列（票数 / 相对上一条的增量）
-// 列头取最新快照的剧名；增量只在同一快照的前一条存在时计算
-// 相邻快照间隔不在 5 分钟左右（<=4 或 >=6 分钟）时，在增量前标注实际间隔分钟数
+// 列头取最新快照的剧名；增量只在同一快照的前一条存在时计算，并在增量前标注实际间隔分钟数
 function renderVoteTable(filtered) {
   const snaps = filtered
     .filter(s => s && Array.isArray(s.items) && typeof s.epoch === 'number')
@@ -581,11 +581,12 @@ function renderVoteTable(filtered) {
           const d = val - before.by_vote_num;
           const dt = s.epoch - prev.epoch;
           const dtMin = dt / 60;
-          // 间隔偏离 5 分钟较多时，把实际间隔（浅灰）标在增量前面（如 （1.0分钟）+112）
-          const gapNote = (dt > 0 && (dtMin <= 4 || dtMin >= 6))
+          // 增量前面始终标注与上一条的实际间隔（浅灰），如 （1.0分钟）+112
+          const gapNote = dt > 0
             ? `<span class="vote-gap">（${dtMin.toFixed(1)}分钟）</span>` : '';
           deltaCell = gapNote + fmtSigned(d);
-          deltaClass = 'vote-delta';
+          // 6 分钟内涨超 1000，视为异常放量，增量用正红
+          deltaClass = (d > 1000 && dt <= 360) ? 'vote-delta vote-delta-hot' : 'vote-delta';
         }
       }
       return `<td class="vote-count">${val === null ? '-' : val.toLocaleString('en-US')}</td>`
