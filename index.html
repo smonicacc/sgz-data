@@ -52,15 +52,13 @@
 #voteTable{border-collapse:collapse;width:100%;margin-top:20px;font-family:sans-serif;display:none;}
 #voteTable.show{display:table;}
 #voteTable th,#voteTable td{border:1px solid #ddd;padding:8px 12px;text-align:right;}
-/* 7 列：时间 + 每个名次 3 列（票数 / 增量 / 每分钟增量）
+/* 5 列：时间 + 每个名次 2 列（票数 / 增量）
    增量列可能附带"（X.X分钟）"的间隔标注，留宽一些 */
 #voteTable th:nth-child(1),#voteTable td:nth-child(1){width:20%;}
 #voteTable th:nth-child(2),#voteTable td:nth-child(2),
-#voteTable th:nth-child(5),#voteTable td:nth-child(5){width:12%;}
+#voteTable th:nth-child(4),#voteTable td:nth-child(4){width:16%;}
 #voteTable th:nth-child(3),#voteTable td:nth-child(3),
-#voteTable th:nth-child(6),#voteTable td:nth-child(6){width:18%;}
-#voteTable th:nth-child(4),#voteTable td:nth-child(4),
-#voteTable th:nth-child(7),#voteTable td:nth-child(7){width:10%;}
+#voteTable th:nth-child(5),#voteTable td:nth-child(5){width:24%;}
 /* 增量 / 每分钟增量用绿色；间隔分钟数用浅灰色，放在增量前面；票数列用柔和红 */
 #voteTable td.vote-count{color:#C0392B;}
 #voteTable td.vote-delta{color:#16A34A;}
@@ -470,7 +468,7 @@ function renderVoteChart(filtered, range) {
     return {
       name: it.drama || it.name || String(it.id),
       type: 'line',
-      symbolSize: 4,
+      symbolSize: 1,
       smooth: true,
       data: points,
       lineStyle: { color: voteColorFor(it.id), width: 2 },
@@ -547,8 +545,8 @@ function renderVoteChart(filtered, range) {
   }, true);
 }
 
-// 投票明细表：时间 + 前2名，每个名次 3 列（票数 / 相对上一条的增量 / 期间平均每分钟增量）
-// 列头取最新快照的剧名；增量与每分钟增量只在同一快照的前一条存在时计算
+// 投票明细表：时间 + 前2名，每个名次 2 列（票数 / 相对上一条的增量）
+// 列头取最新快照的剧名；增量只在同一快照的前一条存在时计算
 // 相邻快照间隔不在 5 分钟左右（<=4 或 >=6 分钟）时，在增量前标注实际间隔分钟数
 function renderVoteTable(filtered) {
   const snaps = filtered
@@ -563,7 +561,7 @@ function renderVoteTable(filtered) {
     // 表头去掉剧名自带的书名号（《尚公主》→ 尚公主）
     const name = (it.drama || it.name || '').replace(/[《》]/g, '');
     return `<th>${m}${escapeHtml(name)}</th>`
-      + `<th>${m}增量</th><th>${m}每分钟</th>`;
+      + `<th>${m}增量</th>`;
   }).join('') + `</tr>`;
   const visible = snaps.slice(0, voteTableLimit);
   tbody.innerHTML = visible.map((s, i) => {
@@ -576,7 +574,7 @@ function renderVoteTable(filtered) {
     const cells = top.map(it => {
       const found = byId.get(it.id);
       const val = found && typeof found.by_vote_num === 'number' ? found.by_vote_num : null;
-      let deltaCell = '-', perMinCell = '-', deltaClass = '';
+      let deltaCell = '-', deltaClass = '';
       if (val !== null && prev) {
         const before = prevById.get(it.id);
         if (before && typeof before.by_vote_num === 'number') {
@@ -588,11 +586,10 @@ function renderVoteTable(filtered) {
             ? `<span class="vote-gap">（${dtMin.toFixed(1)}分钟）</span>` : '';
           deltaCell = gapNote + fmtSigned(d);
           deltaClass = 'vote-delta';
-          if (dt > 0) perMinCell = fmtSigned(d * 60 / dt, 1);
         }
       }
       return `<td class="vote-count">${val === null ? '-' : val.toLocaleString('en-US')}</td>`
-        + `<td class="${deltaClass}">${deltaCell}</td><td class="${deltaClass}">${perMinCell}</td>`;
+        + `<td class="${deltaClass}">${deltaCell}</td>`;
     }).join('');
     return `<tr><td>${new Date(s.epoch * 1000).toLocaleString()}</td>${cells}</tr>`;
   }).join('');
