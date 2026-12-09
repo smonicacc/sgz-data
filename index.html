@@ -550,7 +550,9 @@ function renderVoteTable(filtered) {
   const medals = ['①', '②'];
   thead.innerHTML = `<tr><th>时间</th>` + top.map((it, i) => {
     const m = medals[i] || '';
-    return `<th>${m}${escapeHtml(it.drama || it.name || '')}</th>`
+    // 表头去掉剧名自带的书名号（《尚公主》→ 尚公主）
+    const name = (it.drama || it.name || '').replace(/[《》]/g, '');
+    return `<th>${m}${escapeHtml(name)}</th>`
       + `<th>${m}增量</th><th>${m}每分钟</th>`;
   }).join('') + `</tr>`;
   const visible = snaps.slice(0, voteTableLimit);
