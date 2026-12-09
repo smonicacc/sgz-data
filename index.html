@@ -55,11 +55,11 @@
    增量列可能附带"（X.X分钟）"的间隔标注，留宽一些 */
 #voteTable th:nth-child(1),#voteTable td:nth-child(1){width:18%;}
 #voteTable th:nth-child(2),#voteTable td:nth-child(2),
-#voteTable th:nth-child(5),#voteTable td:nth-child(5){width:14%;}
+#voteTable th:nth-child(5),#voteTable td:nth-child(5){width:12%;}
 #voteTable th:nth-child(3),#voteTable td:nth-child(3),
 #voteTable th:nth-child(6),#voteTable td:nth-child(6){width:19%;}
 #voteTable th:nth-child(4),#voteTable td:nth-child(4),
-#voteTable th:nth-child(7),#voteTable td:nth-child(7){width:8%;}
+#voteTable th:nth-child(7),#voteTable td:nth-child(7){width:10%;}
 /* 增量 / 每分钟增量用绿色；间隔分钟数用浅灰色，放在增量前面；票数列用柔和红 */
 #voteTable td.vote-count{color:#C0392B;}
 #voteTable td.vote-delta{color:#16A34A;}
@@ -550,7 +550,7 @@ function renderVoteTable(filtered) {
   const medals = ['①', '②'];
   thead.innerHTML = `<tr><th>时间</th>` + top.map((it, i) => {
     const m = medals[i] || '';
-    return `<th>${m} ${escapeHtml(it.drama || it.name || '')}</th>`
+    return `<th>${m}${escapeHtml(it.drama || it.name || '')}</th>`
       + `<th>${m}增量</th><th>${m}每分钟</th>`;
   }).join('') + `</tr>`;
   const visible = snaps.slice(0, voteTableLimit);
