@@ -78,16 +78,17 @@
     <div class="toolbar-group">
       <label for="chartSelect">图表：</label>
       <select id="chartSelect">
-        <option value="hot">热度</option>
-        <option value="vote" selected>投票</option>
+        <option value="hot" selected>热度</option>
+        <option value="vote">投票</option>
       </select>
     </div>
     <div class="toolbar-group">
       <span class="range-picker" id="rangePicker">
         <label for="rangeSelect">时间范围：</label>
         <select id="rangeSelect">
-          <option value="all" selected>全部</option>
-          <!-- 其它模式由 JS 的 RANGE_OPTIONS_HOT / RANGE_OPTIONS_DEFAULT 重建 -->
+          <option value="1d" selected>最近24小时</option>
+          <option value="3d">最近3天</option>
+          <!-- 其它模式由 JS 的 RANGE_OPTIONS_HOT / RANGE_OPTIONS_DEFAULT / RANGE_OPTIONS_VOTE 重建 -->
         </select>
       </span>
       <span id="refreshStatus"></span>
@@ -115,7 +116,7 @@
 <script>
 // ---- 状态 ----
 let currentRange = '1d';
-let currentChartType = 'vote';  // 默认「投票」；'hot' = hot_num 折线图（红色系，仅最近 3 天），'line'/'bar' 的渲染逻辑保留但不再提供入口
+let currentChartType = 'hot';  // 默认「热度」；'vote' = 投票前2名，'line'/'bar' 的渲染逻辑保留但不再提供入口
 let refreshTimer = null;
 let allData = [];
 let hotData = [];  // [{ts, hot_num}] 来自 hot.json（热度专用归档）；data.json 里的 hot_num 作为回退
