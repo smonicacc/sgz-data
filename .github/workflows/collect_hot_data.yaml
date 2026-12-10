@@ -438,25 +438,12 @@ jobs:
           python3 -m pip install --quiet prometheus-remote-writer
           python3 push_to_grafana.py xhs-topic --record-file xhs_topic.json --last
 
-      - name: Collect egou mingchang rank (once)
-        id: egou_rank
-        env:
-          WEIBO_VOTE_QUERY: ${{ secrets.WEIBO_VOTE_QUERY }}
-        run: |
-          if [[ -z "$WEIBO_VOTE_QUERY" ]]; then
-            echo "WEIBO_VOTE_QUERY not set, skip egou collection"
-            exit 0
-          fi
-          python3 -m pip install --quiet requests
-          python3 fetch_egou_mingchang.py --once --jsonl data/qq_vote_rank.jsonl
-
       - name: Commit and push updated data
-        if: always() && github.event.inputs.DRY_RUN != 'true' && (steps.process_hot.outcome == 'success' || steps.append_douyin.outcome == 'success' || steps.fetch_xhs.outcome == 'success' || steps.egou_rank.outcome == 'success')
+        if: always() && github.event.inputs.DRY_RUN != 'true' && (steps.process_hot.outcome == 'success' || steps.append_douyin.outcome == 'success' || steps.fetch_xhs.outcome == 'success')
         run: |
           git config --global user.name "AutoCollector"
           git config --global user.email "auto@collector.local"
           git add hot.json hot-raw.json data-hot-max.json douyin.json douyin-raw.json xhs_topic.json xhs_topic-raw.json
-          if [[ -f data/qq_vote_rank.jsonl ]]; then git add data/qq_vote_rank.jsonl; fi
           if git diff --quiet --cached; then
             echo "No changes, skip commit"
           else
