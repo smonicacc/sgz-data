@@ -88,6 +88,8 @@
         <select id="rangeSelect">
           <option value="6h" selected>最近6小时</option>
           <option value="12h">最近12小时</option>
+          <option value="today">当天</option>
+          <option value="prevday">前一天</option>
           <option value="all">全部</option>
           <!-- 热度模式由 JS 的 RANGE_OPTIONS_HOT 重建为 1d/3d -->
         </select>
@@ -134,7 +136,7 @@ let currentRangeObj = null;
 // 设为 null 则不限制
 const DAY_CUM_START_BJ = '2026-09-09';
 // 启用自动刷新的 range（短窗口实时数据；更长的 range 不刷，避免切换图表时的浪费）
-const AUTOREFRESH_RANGES = new Set(['1d', '3d', '6h', '12h']);
+const AUTOREFRESH_RANGES = new Set(['1d', '3d', '6h', '12h', 'today']);
 
 const chartDom = document.getElementById('chart');
 const subChart = echarts.init(chartDom);
@@ -199,6 +201,8 @@ const RANGE_OPTIONS_HOT = [['1d', '最近24小时'], ['3d', '最近3天']];
 const RANGE_OPTIONS_VOTE = [
   ['6h', '最近6小时'],
   ['12h', '最近12小时'],
+  ['today', '当天'],
+  ['prevday', '前一天'],
   ['all', '全部'],
 ];
 
@@ -231,6 +235,13 @@ function parseRange(rangeValue) {
       min: Date.now() - hourMap[rangeValue] * 3600 * 1000,
       max: Date.now(),
     };
+  }
+  // 当天：北京 0 点到现在；前一天：前一天 0 点到当天 0 点
+  if (rangeValue === 'today' || rangeValue === 'prevday') {
+    const todayStart = bjDayStart(Date.now() / 1000) * 1000;
+    return rangeValue === 'today'
+      ? { min: todayStart, max: Date.now() }
+      : { min: todayStart - 86400 * 1000, max: todayStart - 1 };  // 不含当天 0 点
   }
   const m = rangeValue.match(/^month:(\d+)$/);
   if (m) {
