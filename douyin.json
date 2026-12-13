@@ -1995,29 +1995,6 @@
     "ys_douyin_tag_user_count": 50968
   },
   {
-    "ts": 1796864475,
-    "sgz_follower_count": 909625,
-    "sgz_total_favorited": 41410441,
-    "yqmr_douyin_tag_view_count": 11262782671,
-    "yqmr_douyin_tag_user_count": 360990,
-    "sgz_douyin_tag_view_count": 6551436547,
-    "sgz_douyin_tag_user_count": 238673,
-    "fyzs_douyin_tag_view_count": 418693349,
-    "fyzs_douyin_tag_user_count": 16785,
-    "mzylyr_douyin_tag_view_count": 5571927662,
-    "mzylyr_douyin_tag_user_count": 129702,
-    "lyrmzy_douyin_tag_view_count": 2572050331,
-    "lyrmzy_douyin_tag_user_count": 68543,
-    "mzy_douyin_tag_view_count": 62589497448,
-    "mzy_douyin_tag_user_count": 1008144,
-    "lyr_douyin_tag_view_count": 41597425647,
-    "lyr_douyin_tag_user_count": 1113932,
-    "mwy_douyin_tag_view_count": 2172345846,
-    "mwy_douyin_tag_user_count": 58966,
-    "ys_douyin_tag_view_count": 1638471935,
-    "ys_douyin_tag_user_count": 50966
-  },
-  {
     "ts": 1796868067,
     "sgz_follower_count": 909590,
     "sgz_total_favorited": 41410835,
@@ -3649,5 +3626,28 @@
     "mwy_douyin_tag_user_count": 58810,
     "ys_douyin_tag_view_count": 1639514431,
     "ys_douyin_tag_user_count": 50691
+  },
+  {
+    "ts": 1797123677,
+    "sgz_follower_count": 905592,
+    "sgz_total_favorited": 41446634,
+    "yqmr_douyin_tag_view_count": 11280359753,
+    "yqmr_douyin_tag_user_count": 361455,
+    "sgz_douyin_tag_view_count": 6563653142,
+    "sgz_douyin_tag_user_count": 238746,
+    "fyzs_douyin_tag_view_count": 419253307,
+    "fyzs_douyin_tag_user_count": 16818,
+    "mzylyr_douyin_tag_view_count": 5583917463,
+    "mzylyr_douyin_tag_user_count": 129923,
+    "lyrmzy_douyin_tag_view_count": 2579671552,
+    "lyrmzy_douyin_tag_user_count": 68755,
+    "mzy_douyin_tag_view_count": 62659516913,
+    "mzy_douyin_tag_user_count": 1008929,
+    "lyr_douyin_tag_view_count": 41626130502,
+    "lyr_douyin_tag_user_count": 1114518,
+    "mwy_douyin_tag_view_count": 2174510429,
+    "mwy_douyin_tag_user_count": 58810,
+    "ys_douyin_tag_view_count": 1639528250,
+    "ys_douyin_tag_user_count": 50689
   }
 ]
